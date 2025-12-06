@@ -1,0 +1,221 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Universal Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Body Layout & Dark Gradient Background */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0 10px;
+  background: linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 100%);
+  position: relative; /* Needed for the decorative blobs */
+  overflow: hidden;
+}
+
+/* Decorative Background "Glow" Blobs */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: -1; /* Puts them behind the card */
+    filter: blur(80px); /* Creates the glow effect */
+}
+
+body::before {
+    background: #675afe; /* Purple/Blue Glow */
+    top: -50px;
+    left: -50px;
+}
+
+body::after {
+    background: #ff5b5b; /* Red/Orange Glow */
+    bottom: -50px;
+    right: -50px;
+}
+
+/* Main Card (Glassmorphism Effect) */
+.wrapper {
+  width: 380px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95); /* Slight transparency */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px); /* Frosted glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Header Text */
+header {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* General Form Resets */
+form :where(input, select, button) {
+  width: 100%;
+  outline: none;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Amount Label */
+.amount p {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Amount Input Box */
+.amount input {
+  height: 50px;
+  font-size: 1.2rem;
+  padding: 0 15px;
+  border: 1px solid #ddd;
+  background: #f4f6f8; /* Light gray background */
+  transition: 0.3s ease;
+}
+
+.amount input:focus {
+  border-color: #675afe;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(103, 90, 254, 0.2);
+}
+
+/* Dropdown Container */
+.drop-list {
+  display: flex;
+  margin-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative; /* Crucial for absolute positioning of the arrow */
+}
+
+.drop-list .from, .drop-list .to {
+    width: 48%;
+}
+
+.drop-list p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* Select Box (Flag + Dropdown) */
+.drop-list .select-box {
+  display: flex;
+  height: 45px;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 0 10px;
+  background: #fff;
+  transition: 0.3s;
+}
+
+.drop-list .select-box:hover {
+  border-color: #675afe;
+}
+
+.select-box img {
+  max-width: 25px;
+  border-radius: 50%; /* Makes flag circular */
+  object-fit: cover;
+}
+
+.select-box select {
+  width: auto;
+  font-size: 1rem;
+  margin-left: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+/* --- SWAP ICON (Perfectly Aligned) --- */
+.drop-list .icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Centers the icon exactly, then pushes it down 11px to clear the text labels */
+  transform: translate(-50%, -50%);
+  margin-top: 11px; 
+  
+  cursor: pointer;
+  font-size: 1.2rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%; /* Circle shape */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  transition: 0.3s ease;
+  z-index: 10;
+}
+
+.drop-list .icon:hover {
+  background: #675afe;
+  color: #fff;
+  transform: translate(-50%, -50%) rotate(180deg);
+  box-shadow: 0 4px 10px rgba(103, 90, 254, 0.4);
+}
+
+/* Result Message Box */
+.exchange-rate {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+  margin: 20px 0 20px;
+  padding: 12px;
+  background: #eef2f7;
+  border-radius: 8px;
+  border-left: 5px solid #675afe; /* Accent border */
+  display: flex;
+  align-items: center;
+}
+
+/* Main Button */
+button {
+  height: 55px;
+  background: #675afe;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(103, 90, 254, 0.3);
+}
+
+button:hover {
+  background: #4e42d4;
+  transform: translateY(-2px); /* Slight lift effect */
+  box-shadow: 0 15px 25px rgba(103, 90, 254, 0.4);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 400px) {
+  .wrapper {
+    width: 100%;
+    padding: 20px;
+  }
+  .drop-list .select-box {
+      width: 100%;
+  }
+}
